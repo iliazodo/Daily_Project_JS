@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio de Projets JavaScript</title>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, #1e293b 100%);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+            border-color: var(--accent);
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .project-description {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            flex-grow: 1;
+        }
+
+        .project-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Portfolio de Projets JavaScript</h1>
+            <p class="subtitle">Collection d'applications web interactives</p>
+        </header>
+
+        <div class="projects-grid">
+            <a href="bitcoin/index.html" class="project-card">
+                <div class="project-icon">₿</div>
+                <h2 class="project-title">Bitcoin Miner</h2>
+                <p class="project-description">Démo de minage de blockchain avec système de hash et de difficulté.</p>
+            </a>
+
+            <a href="calculator/index.html" class="project-card">
+                <div class="project-icon">🔢</div>
+                <h2 class="project-title">Calculatrice</h2>
+                <p class="project-description">Calculatrice interactive pour les opérations mathématiques de base.</p>
+            </a>
+
+            <a href="toDoListApp/index.html" class="project-card">
+                <div class="project-icon">✓</div>
+                <h2 class="project-title">To-Do List</h2>
+                <p class="project-description">Application de gestion de tâches avec stockage local.</p>
+            </a>
+
+            <a href="weatherApp/index.html" class="project-card">
+                <div class="project-icon">🌤️</div>
+                <h2 class="project-title">Météo</h2>
+                <p class="project-description">Application météo utilisant une API pour afficher les prévisions.</p>
+            </a>
+
+            <a href="quizApp/index.html" class="project-card">
+                <div class="project-icon">❓</div>
+                <h2 class="project-title">Quiz App</h2>
+                <p class="project-description">Application de quiz interactif avec score et feedback.</p>
+            </a>
+
+            <a href="counter/index.html" class="project-card">
+                <div class="project-icon">🔢</div>
+                <h2 class="project-title">Compteur</h2>
+                <p class="project-description">Compteur simple avec incrémentation et décrémentation.</p>
+            </a>
+
+            <a href="digitalClock/index.html" class="project-card">
+                <div class="project-icon">⏰</div>
+                <h2 class="project-title">Horloge Digitale</h2>
+                <p class="project-description">Horloge numérique affichant l'heure en temps réel.</p>
+            </a>
+
+            <a href="colorPicker/index.html" class="project-card">
+                <div class="project-icon">🎨</div>
+                <h2 class="project-title">Color Picker</h2>
+                <p class="project-description">Sélecteur de couleurs avec codes HEX et RGB.</p>
+            </a>
+
+            <a href="expenseTracker/index.html" class="project-card">
+                <div class="project-icon">💰</div>
+                <h2 class="project-title">Expense Tracker</h2>
+                <p class="project-description">Suivi des dépenses et revenus avec calcul du solde.</p>
+            </a>
+
+            <a href="quoteGenerator/index.html" class="project-card">
+                <div class="project-icon">💭</div>
+                <h2 class="project-title">Quote Generator</h2>
+                <p class="project-description">Générateur de citations inspirantes aléatoires.</p>
+            </a>
+
+            <a href="rick&mortyAPI/index.html" class="project-card">
+                <div class="project-icon">🛸</div>
+                <h2 class="project-title">Rick & Morty API</h2>
+                <p class="project-description">Exploration de l'univers Rick & Morty via leur API.</p>
+            </a>
+
+            <a href="snakeGame/index.html" class="project-card">
+                <div class="project-icon">🐍</div>
+                <h2 class="project-title">Snake Game</h2>
+                <p class="project-description">Jeu du serpent classique avec contrôles au clavier.</p>
+            </a>
+
+            <a href="whackAMole/index.html" class="project-card">
+                <div class="project-icon">🔨</div>
+                <h2 class="project-title">Whack-a-Mole</h2>
+                <p class="project-description">Jeu d'arcade où il faut taper sur les taupes.</p>
+            </a>
+
+            <a href="confetti/index.html" class="project-card">
+                <div class="project-icon">🎉</div>
+                <h2 class="project-title">Confetti</h2>
+                <p class="project-description">Animation de confettis colorés à l'écran.</p>
+            </a>
+
+            <a href="binaryNumbers/index.html" class="project-card">
+                <div class="project-icon">💻</div>
+                <h2 class="project-title">Binary Numbers</h2>
+                <p class="project-description">Convertisseur et visualiseur de nombres binaires.</p>
+            </a>
+
+            <a href="simpleChatroom/index.html" class="project-card">
+                <div class="project-icon">💬</div>
+                <h2 class="project-title">Chatroom</h2>
+                <p class="project-description">Salon de discussion simple et interactif.</p>
+            </a>
+
+            <a href="zodoFlappy/index.html" class="project-card">
+                <div class="project-icon">🐦</div>
+                <h2 class="project-title">Flappy Bird</h2>
+                <p class="project-description">Clone du célèbre jeu Flappy Bird.</p>
+            </a>
+
+            <a href="zodoRocket/index.html" class="project-card">
+                <div class="project-icon">🚀</div>
+                <h2 class="project-title">Rocket Game</h2>
+                <p class="project-description">Jeu de fusée avec évitement d'obstacles.</p>
+            </a>
+
+            <a href="Rainbow-Btn/index.html" class="project-card">
+                <div class="project-icon">🌈</div>
+                <h2 class="project-title">Rainbow Button</h2>
+                <p class="project-description">Bouton avec effet arc-en-ciel animé.</p>
+            </a>
+        </div>
+
+        <footer>
+            <p>Collection de projets JavaScript - Développé avec passion 💙</p>
+        </footer>
+    </div>
+</body>
+</html>
