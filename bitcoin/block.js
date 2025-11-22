@@ -1,7 +1,6 @@
-const crypto = require("crypto");
-
-class Block {
-  constructor( data = "", previousHash = "") {
+// Block definition using CryptoJS (loaded from CDN in index.html)
+export default class Block {
+  constructor(data = "", previousHash = "") {
     this.index = 0;
     this.timestamp = Date.now().toString();
     this.data = data;
@@ -11,34 +10,19 @@ class Block {
   }
 
   calculateHash() {
-    return crypto
-      .createHash("sha256")
-      .update(
-        this.index +
-          this.timestamp +
-          this.data +
-          this.previousHash +
-          this.number
-      )
-      .digest("hex");
+    return CryptoJS.SHA256(
+      `${this.index}${this.timestamp}${this.data}${this.previousHash}${this.number}`
+    ).toString();
   }
 
-  mineBlock(difficalty) {
-    console.time("mine");
-    while (
-      this.hash.substring(0, difficalty) !== Array(difficalty + 1).join("0")
-    ) {
+  mineBlock(difficulty) {
+    const target = "0".repeat(difficulty);
+    const startLabel = `mine block #${this.index}`;
+    console.time(startLabel);
+    while (!this.hash.startsWith(target)) {
       this.number++;
-      console.log(this.hash);
       this.hash = this.calculateHash();
     }
-    console.timeEnd("mine");
-    console.log("Mining Completed Block: " + this.hash);
-    console.log("Number: " + this.number);
-    console.log("index: " + this.index);
+    console.timeEnd(startLabel);
   }
 }
-
-module.exports = Block;
-
-
