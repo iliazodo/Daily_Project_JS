@@ -3,12 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mining</title>
+    <title>Blockchain Mining Demo</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.2.0/crypto-js.min.js"></script>
 </head>
 <body>
-    
-    
-    <script src="test.js"></script>
+    <main class="container">
+        <h1>Mini Blockchain Miner</h1>
+        <p class="description">Lancez le minage d'un nouveau bloc et observez comment son hash change jusqu'à correspondre à la difficulté choisie.</p>
+        <div class="controls">
+            <label>
+                Difficulté
+                <input id="difficulty" type="number" min="1" value="3">
+            </label>
+            <button id="mine-btn">Miner un bloc</button>
+        </div>
+        <p id="status" class="status">Genesis block initialisé.</p>
+        <section class="chain">
+            <h2>Historique de la chaîne</h2>
+            <ul id="chain-list"></ul>
+        </section>
+    </main>
+    <script type="module" src="test.js"></script>
 </body>
 </html>
